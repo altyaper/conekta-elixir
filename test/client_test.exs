@@ -10,6 +10,13 @@ defmodule ConektaTest.ClientTest do
         assert "{\"name\":\"Jorge\"}" == Conekta.Client.encode_params(customer)
     end
 
+    test "should keep false boolean values" do
+        payment_link = %Conekta.PaymentLink{name: "Link", recurrent: false}
+
+        result = Conekta.Client.encode_params(payment_link)
+        assert {:ok, %{"name" => "Link", "recurrent" => false}} == Poison.decode(result)
+    end
+
     test "should encode nested params" do
 
         customer = %Conekta.Customer{name: "Jorge", id: nil, payment_sources: [%{
