@@ -33,8 +33,8 @@ defmodule Conekta.Client do
   def encode_params(%{__struct__: _} = param) do
     param
     |> Map.from_struct
-    |> Enum.filter(fn{_key, value} ->
-        value
+    |> Enum.reject(fn{_key, value} ->
+        is_nil(value)
      end)
     |> Enum.into(%{})
     |> Poison.encode
@@ -43,8 +43,8 @@ defmodule Conekta.Client do
 
   def encode_params(param) when is_map(param) do
     param
-    |> Enum.filter(fn{_key, value} ->
-        value
+    |> Enum.reject(fn{_key, value} ->
+        is_nil(value)
      end)
     |> Enum.into(%{})
     |> Poison.encode
